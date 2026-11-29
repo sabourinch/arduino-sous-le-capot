@@ -183,6 +183,18 @@ figure.zoom .ifr,figure.zoom>img{position:absolute!important;z-index:1000;top:50
 .book p.signal a{color:var(--mut,#5B6770);text-decoration:none;border-bottom:1px dotted currentColor}
 .book p.signal a:hover{color:var(--teal,#0A7D8C)}
 @media print{.signal{display:none}}
+/* figures de brochage en SVG (chapitre 1) */
+.svgfig .svgw{background:#FBFAF6;border:1px solid var(--line);border-radius:10px;padding:10px 8px}
+.svgfig svg{display:block;width:100%;height:auto}
+.vues .ong{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}
+.vues .ong button{font:700 14px 'DM Sans',Arial,sans-serif;padding:6px 16px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.vues .ong button.on{background:var(--ink);color:var(--cream)}
+.vues .vue{display:none}.vues .vue.on{display:block}
+.book .vues p.vl{display:none}
+figure.zoom .svgw{position:absolute!important;z-index:1000;top:50%;left:50%;margin:0!important;border-radius:0;border:0;padding:0;background:#FBFAF6}
+figure.zoom .ong{position:absolute;z-index:1001;top:10px;left:10px}
+@media print{.vues .ong{display:none}.vues .vue{display:block!important;break-inside:avoid}.vues .vue+.vue{margin-top:4mm}
+ .book .vues p.vl{display:block;font:700 9pt 'DM Sans',Arial,sans-serif!important;margin:0 0 2mm;text-align:left}}
 
 nav.top a{white-space:nowrap}
 nav.top a.home{border:1px solid var(--gold);color:var(--gold);font-weight:700;margin-right:2px}
@@ -2211,8 +2223,9 @@ document.querySelectorAll('.book table.tb,.book table.reg').forEach(function(t){
 /* 3. Figures : bouton « Agrandir » et vue agrandie (pivotée en portrait) */
 var small=matchMedia('(max-width:900px),(max-height:500px)');
 var cur=null,x=null;
-function el(f){return f.querySelector('.ifr')||f.querySelector('img');}
+function el(f){return f.querySelector('.ifr')||f.querySelector('img')||f.querySelector('.svgw.vue.on')||f.querySelector('.svgw');}
 function ratio(f){var e=el(f);if(e.tagName=='IMG')return e.naturalWidth/e.naturalHeight||16/9;
+  var sv=e.querySelector&&e.querySelector('svg');if(sv&&sv.viewBox&&sv.viewBox.baseVal){var vb=sv.viewBox.baseVal;return vb.width/vb.height;}
   var m=/aspect-ratio:\s*([\d.]+)\s*\/\s*([\d.]+)/.exec(e.getAttribute('style')||'');return m?m[1]/m[2]:16/9;}
 function lay(){if(!cur)return;var e=el(cur),W=innerWidth,H=innerHeight,ar=cur._ar,rot=H>W&&ar>1.5,w,h;
   if(rot){w=Math.min(H,W*ar);h=w/ar;}else{w=Math.min(W,H*ar);h=w/ar;}
