@@ -115,15 +115,21 @@ body.slides-only .book{display:none}
 }
 /* ===== Figures ===== */
 .fig{margin:1.8em 0 2em;padding:0}
-.fig.wide{width:min(1120px,calc(100vw - 64px));position:relative;left:50%;transform:translateX(-50%)}
+.fig.wide,.tableau.wide{width:min(1120px,calc(100vw - 64px));position:relative;left:50%;transform:translateX(-50%)}
 .fig img{display:block;width:100%;height:auto;border-radius:10px;background:#F6F4EE;border:1px solid var(--line)}
 .fig:not(.wide) img{max-width:560px;margin:0 auto;background:#fff}
 .fig figcaption{max-width:760px;margin:.8em auto 0;font-family:'DM Sans',Arial,sans-serif;font-size:15px;line-height:1.5;color:var(--mut);text-align:left}
 .fig figcaption b{color:var(--ink)}
+/* tableaux numérotés : légende au-dessus */
+.tableau{margin:1.4em 0}
+.tableau .tabcap{font-family:'DM Sans',Arial,sans-serif;font-size:15px;line-height:1.5;color:var(--mut);margin:0 0 .5em}
+.tableau .tabcap b{color:var(--ink)}
+.tableau>table{margin-top:0}
+.tableau .tabnote{font-family:'DM Sans',Arial,sans-serif;font-size:14px;color:var(--mut);margin:.4em 0 0}
 .fig .src{display:block;font-size:13px;margin-top:2px}
-.fig .ifr{position:relative;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#F6F4EE}
-.fig .ifr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
-.fig .ifr.doc iframe{position:static;height:1200px}
+.fig .ifr,.tableau .ifr{position:relative;width:100%;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#F6F4EE}
+.fig .ifr iframe,.tableau .ifr iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.fig .ifr.doc iframe,.tableau .ifr.doc iframe{position:static;height:1200px}
 .fig .ifr:fullscreen{border:0;border-radius:0;background:#0d1f24}
 .badge{display:inline-block;font-family:'DM Sans',Arial,sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--orange);border-radius:999px;padding:2px 9px;vertical-align:2px}
 .fig button.fs{font:inherit;font-size:13px;font-weight:700;color:var(--teal);background:none;border:1px solid var(--line);border-radius:999px;padding:2px 10px;margin-left:6px;cursor:pointer}
@@ -141,8 +147,8 @@ body.slides-only .book{display:none}
 .biblio li{font-size:15.5px!important;line-height:1.45!important;margin:0 0 9px!important}
 .biblio small{display:block;font-family:'DM Sans',Arial,sans-serif;font-size:12.5px;color:var(--mut)}
 .biblio small a{color:var(--mut)}
-@media (max-width:700px){.biblio{columns:1}.fig.wide{width:calc(100vw - 32px)}}
-@media print{.fig.wide{width:100%;left:0;transform:none}.fig button.fs{display:none}}
+@media (max-width:700px){.biblio{columns:1}.fig.wide,.tableau.wide{width:calc(100vw - 32px)}}
+@media print{.fig.wide,.tableau.wide{width:100%;left:0;transform:none}.fig button.fs{display:none}}
 /* ===== Téléphones et petits écrans (≤ 900 px de large ou ≤ 500 px de haut) ===== */
 nav.top{transition:transform .25s ease}
 nav.top.hid{transform:translateY(-110%)}
@@ -183,6 +189,11 @@ figure.zoom .ifr,figure.zoom>img{position:absolute!important;z-index:1000;top:50
 .book p.signal a{color:var(--mut,#5B6770);text-decoration:none;border-bottom:1px dotted currentColor}
 .book p.signal a:hover{color:var(--teal,#0A7D8C)}
 @media print{.signal{display:none}}
+.book .partage{margin:36px 0 0;padding:16px 20px;border:1px solid var(--filet,#DDD8CC);border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;font:500 16px/1.4 'DM Sans',Arial,sans-serif;color:var(--ink)}
+.book .partage a{display:inline-flex;align-items:center;gap:8px;padding:8px 18px;border-radius:99px;background:#0A66C2;color:#fff;text-decoration:none;font-weight:700}
+.book .partage a:hover{background:#004182}
+.book .partage a b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:4px;background:#fff;color:#0A66C2;font-size:13px}
+@media print{.partage{display:none}}
 /* figures de brochage en SVG (chapitre 1) */
 .svgfig .svgw{background:#FBFAF6;border:1px solid var(--line);border-radius:10px;padding:10px 8px}
 .svgfig svg{display:block;width:100%;height:auto}
@@ -222,7 +233,7 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 .reg td.h{background:#FBF1DA;font-weight:700}
 @media (max-width:700px){.reg{font-size:11px}.reg td,.reg th{padding:4px 3px;min-width:0}}
 
-</style><script data-goatcounter="https://book-github-chs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
+</style><meta property="og:type" content="book"><meta property="og:title" content="Chapitre 9 – L’Input Capture · Arduino sous le capot"><meta property="og:description" content="Chapitre 9 du livre en ligne et gratuit « Arduino sous le capot » : L’Input Capture. Du croquis Arduino aux registres de l’ATmega328P et de l’ATmega2560, avec figures interactives, exercices corrigés et QCM."><meta property="og:url" content="https://sabourinch.github.io/arduino-sous-le-capot/Arduino_Livre_09_Input_Capture.html"><meta property="og:image" content="https://sabourinch.github.io/arduino-sous-le-capot/apercu-linkedin.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><script data-goatcounter="https://book-github-chs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <nav class="top" aria-label="Navigation">
 <b>Arduino - Input Capture</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Principe</a><a href="#partie-2" data-a="2" data-b="2">Registres</a><a href="#partie-3" data-a="3" data-b="3">Mesures</a><a href="#partie-4" data-a="4" data-b="4">Exemples et évaluation</a><span class="sp"></span><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
 </nav>
@@ -508,13 +519,14 @@ addEventListener(&#x27;resize&#x27;,fit);fit();
 <h2 class="ct">Broches, timers et résolution</h2>
 <p class="lead">Seuls les timers 16 bits ont une unité de capture, et toutes leurs entrées ne sont pas câblées sur les cartes. Le choix du prédiviseur fixe ensuite la finesse de la mesure et la durée maximale mesurable.</p>
 <h3><span>9.2.1</span>Quelles broches, quels timers ?</h3>
-<table class="tb"><thead><tr><th>Carte</th><th>Timer</th><th>Entrée</th><th>Broche</th><th>Registre</th><th>Interruption</th></tr></thead><tbody>
+<p>Le <a href="#tab-9-1">tableau 9.1</a> indique, pour chaque carte, les entrées de capture disponibles.</p>
+<div class="tableau" id="tab-9-1"><p class="tabcap"><b>Tableau 9.1</b> – Entrées de capture de la Uno et de la Mega</p><table class="tb"><thead><tr><th>Carte</th><th>Timer</th><th>Entrée</th><th>Broche</th><th>Registre</th><th>Interruption</th></tr></thead><tbody>
 <tr><td>Uno</td><td>Timer1</td><td>ICP1 = PB0</td><td>D8</td><td>ICR1</td><td><code>TIMER1_CAPT_vect</code></td></tr>
 <tr><td rowspan="4">Mega</td><td>Timer1</td><td>ICP1 = PD4</td><td>non câblée</td><td>ICR1</td><td>–</td></tr>
 <tr><td>Timer3</td><td>ICP3 = PE7</td><td>non câblée</td><td>ICR3</td><td>–</td></tr>
 <tr><td>Timer4</td><td>ICP4 = PL0</td><td>D49</td><td>ICR4</td><td><code>TIMER4_CAPT_vect</code></td></tr>
 <tr><td>Timer5</td><td>ICP5 = PL1</td><td>D48</td><td>ICR5</td><td><code>TIMER5_CAPT_vect</code></td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Les Timers 0 et 2, sur 8 bits, n’ont pas d’entrée de capture. Sur la Mega, les registres ont la même structure : on remplace le chiffre 1 par 4 ou 5 (TCCR4B, ICES4, ICIE4…). Le Timer1 peut aussi capturer sur la sortie du comparateur analogique (bit ACIC du registre ACSR), pour dater le passage d’une tension par un seuil.</p>
 <div class="box warn"><p class="bt">Attention – Conflits</p><p>Utiliser un timer pour la capture modifie son réglage : les fonctions Arduino qui s’en servent ne fonctionnent plus normalement. Timer1 (Uno) : <code>analogWrite()</code> sur D9 et D10, bibliothèque <code>Servo</code>. Timer4 (Mega) : <code>analogWrite()</code> sur D6, D7, D8. Timer5 (Mega) : <code>analogWrite()</code> sur D44, D45, D46 et <code>Servo</code>. Le Timer0 n’est jamais touché : <code>millis()</code> et <code>delay()</code> continuent de fonctionner.</p></div>
 <h3><span>9.2.2</span>Résolution et plage de mesure</h3>
@@ -625,13 +637,14 @@ draw();
 function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById(&#x27;stage&#x27;).style.transform=&#x27;translate(-50%,-50%) scale(&#x27;+s+&#x27;)&#x27;}
 addEventListener(&#x27;resize&#x27;,fit);fit();
 &lt;/script&gt;&lt;style&gt;html,body{overflow:hidden}#stage{left:0!important;top:0!important;transform-origin:0 0!important}&lt;/style&gt;&lt;script&gt;function fit(){var W=1696,H=726,s=Math.min(innerWidth/W,innerHeight/H),ox=(innerWidth-W*s)/2,oy=(innerHeight-H*s)/2;document.getElementById(&quot;stage&quot;).style.transform=&quot;translate(&quot;+ox+&quot;px,&quot;+oy+&quot;px) scale(&quot;+s+&quot;) translate(-112px,-220px)&quot;}addEventListener(&quot;resize&quot;,fit);fit();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><figcaption><b>Figure 9.3</b> <span class="badge">interactif</span> – Simulateur : choisissez le prédiviseur et la fréquence du signal, et lisez le nombre de pas par période et l’erreur relative. <button class="fs" type="button">⤢ Plein écran</button></figcaption><div class="pdfcap" hidden>Le choix du prédiviseur pour un signal de 929 Hz : avec N = 8, une période vaut 2 153 pas de 0,5 µs et tient dans le compteur 16 bits, pour une erreur de 0,046 %.</div></figure>
-<table class="tb"><thead><tr><th>Prédiviseur</th><th>CS12..CS10</th><th>Un pas</th><th>Débordement après</th></tr></thead><tbody>
+<p>Le <a href="#tab-9-2">tableau 9.2</a> donne la résolution et la plage de mesure pour chaque prédiviseur.</p>
+<div class="tableau" id="tab-9-2"><p class="tabcap"><b>Tableau 9.2</b> – Résolution et plage de mesure selon le prédiviseur</p><table class="tb"><thead><tr><th>Prédiviseur</th><th>CS12..CS10</th><th>Un pas</th><th>Débordement après</th></tr></thead><tbody>
 <tr><td>÷ 1</td><td>001</td><td>62,5 ns</td><td>4,1 ms</td></tr>
 <tr><td>÷ 8</td><td>010</td><td>0,5 µs</td><td>32,8 ms</td></tr>
 <tr><td>÷ 64</td><td>011</td><td>4 µs</td><td>262 ms</td></tr>
 <tr><td>÷ 256</td><td>100</td><td>16 µs</td><td>1,05 s</td></tr>
 <tr><td>÷ 1024</td><td>101</td><td>64 µs</td><td>4,19 s</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>Un pas dure N / 16 MHz, et le compteur fait le tour en 65 536 pas. L’erreur sur une mesure est d’environ ±1 pas : plus la durée mesurée contient de pas, plus l’erreur relative est faible (<a href="#fig-9-3">figure 9.3</a>). On choisit donc <b>le plus petit prédiviseur dont la plage couvre la durée à mesurer</b>, ou l’on compte les débordements (<a href="#largeur">section 9.5</a>).</p>
 <div class="ex"><p class="et">Exercices</p>
 <details><summary><b>1.</b> On veut mesurer un signal de 50 Hz. Quel prédiviseur choisir ? Quelle est l’erreur relative ?</summary><p>La période vaut 20 ms. ÷ 8 couvre 32,8 ms : c’est le plus petit qui convient. 20 ms correspondent à 40 000 pas de 0,5 µs ; une erreur de ±1 pas représente ±0,0025 %.</p></details>
@@ -655,10 +668,11 @@ addEventListener(&#x27;resize&#x27;,fit);fit();
 <h2 class="ct">Configurer la capture</h2>
 <p class="lead">La capture utilise les mêmes registres que le reste du timer (<a href="Arduino_Livre_07_Timers.html">chapitre 7</a>) : le timer est laissé en mode normal, et quelques bits supplémentaires choisissent le front, le filtre et l’interruption.</p>
 <h3><span>9.3.1</span>Quatre registres à connaître</h3>
-<table class="reg"><tr><th>TCCR1A</th><td>COM1A1</td><td>COM1A0</td><td>COM1B1</td><td>COM1B0</td><td>–</td><td>–</td><td>WGM11</td><td>WGM10</td></tr>
+<p>Le <a href="#tab-9-3">tableau 9.3</a> présente les bits de ces registres.</p>
+<div class="tableau" id="tab-9-3"><p class="tabcap"><b>Tableau 9.3</b> – Les bits des registres du Timer1 utiles à la capture</p><table class="reg"><tr><th>TCCR1A</th><td>COM1A1</td><td>COM1A0</td><td>COM1B1</td><td>COM1B0</td><td>–</td><td>–</td><td>WGM11</td><td>WGM10</td></tr>
 <tr><th>TCCR1B</th><td class="h">ICNC1</td><td class="h">ICES1</td><td>–</td><td>WGM13</td><td>WGM12</td><td class="h">CS12</td><td class="h">CS11</td><td class="h">CS10</td></tr>
 <tr><th>TIMSK1</th><td>–</td><td>–</td><td class="h">ICIE1</td><td>–</td><td>–</td><td>OCIE1B</td><td>OCIE1A</td><td class="h">TOIE1</td></tr>
-<tr><th>TIFR1</th><td>–</td><td>–</td><td class="h">ICF1</td><td>–</td><td>–</td><td>OCF1B</td><td>OCF1A</td><td class="h">TOV1</td></tr></table>
+<tr><th>TIFR1</th><td>–</td><td>–</td><td class="h">ICF1</td><td>–</td><td>–</td><td>OCF1B</td><td>OCF1A</td><td class="h">TOV1</td></tr></table></div>
 <ul>
 <li><b>TCCR1A</b> est mis à 0 : mode normal, sorties OC1A et OC1B déconnectées ;</li>
 <li><b>TCCR1B</b> : ICNC1 active le filtre antiparasite ; ICES1 choisit le front (1 = montant, 0 = descendant) ; CS12..10 fixent le prédiviseur ;</li>
@@ -1382,14 +1396,15 @@ document.getElementById(&#x27;rr&#x27;).onclick=draw;sel();draw();
 function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);document.getElementById(&#x27;stage&#x27;).style.transform=&#x27;translate(-50%,-50%) scale(&#x27;+s+&#x27;)&#x27;}
 addEventListener(&#x27;resize&#x27;,fit);fit();
 &lt;/script&gt;&lt;style&gt;html,body{overflow:hidden}#stage{left:0!important;top:0!important;transform-origin:0 0!important}&lt;/style&gt;&lt;script&gt;function fit(){var W=1696,H=726,s=Math.min(innerWidth/W,innerHeight/H),ox=(innerWidth-W*s)/2,oy=(innerHeight-H*s)/2;document.getElementById(&quot;stage&quot;).style.transform=&quot;translate(&quot;+ox+&quot;px,&quot;+oy+&quot;px) scale(&quot;+s+&quot;) translate(-112px,-220px)&quot;}addEventListener(&quot;resize&quot;,fit);fit();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;"></iframe></div><figcaption><b>Figure 9.9</b> <span class="badge">interactif</span> – Deux cents mesures d’une impulsion de 1 000 µs par les trois méthodes, avec des interruptions rares ou fréquentes. <button class="fs" type="button">⤢ Plein écran</button></figcaption><div class="pdfcap" hidden>Deux cents mesures d’une impulsion de 1 000 µs par trois méthodes : (a) avec des interruptions rares ; (b) avec des interruptions fréquentes, qui dispersent les mesures de <code>pulseIn()</code> et de <code>attachInterrupt()</code> ; l’Input Capture reste exacte dans les deux cas.</div></figure>
-<table class="tb"><thead><tr><th></th><th><code>pulseIn()</code></th><th><code>attachInterrupt</code> + <code>micros()</code></th><th>Input Capture</th></tr></thead><tbody>
+<p>Le <a href="#tab-9-4">tableau 9.4</a> compare les trois méthodes.</p>
+<div class="tableau" id="tab-9-4"><p class="tabcap"><b>Tableau 9.4</b> – Comparaison des méthodes de mesure</p><table class="tb"><thead><tr><th></th><th><code>pulseIn()</code></th><th><code>attachInterrupt</code> + <code>micros()</code></th><th>Input Capture</th></tr></thead><tbody>
 <tr><td><b>Bloquant</b></td><td>oui</td><td>non</td><td>non</td></tr>
 <tr><td><b>Résolution</b></td><td>≈ 1 µs</td><td>4 µs</td><td>62,5 ns à 64 µs</td></tr>
 <tr><td><b>Instant mesuré</b></td><td>boucle logicielle</td><td>début de l’ISR (retard variable)</td><td>front lui-même (matériel)</td></tr>
 <tr><td><b>Broches</b></td><td>toutes</td><td>Uno : D2, D3 (ou PCINT)</td><td>Uno : D8 · Mega : D48, D49</td></tr>
 <tr><td><b>Ressource</b></td><td>aucune</td><td>une interruption externe</td><td>un timer 16 bits réservé</td></tr>
 <tr><td><b>Usage</b></td><td>mesure ponctuelle simple</td><td>signaux lents, compteurs</td><td>mesures précises et régulières</td></tr>
-</tbody></table>
+</tbody></table></div>
 <p>La simulation de la <a href="#fig-9-9">figure 9.9</a> montre la dispersion des mesures : faible pour <code>pulseIn()</code> tant que rien ne l’interrompt, plus large pour <code>micros()</code> lorsque d’autres interruptions retardent l’ISR, minimale pour la capture. La capture est la seule méthode dont la précision ne dépend pas de ce que fait le programme au moment du front.</p>
 
 <p class="signal"><a href="https://github.com/sabourinch/arduino-sous-le-capot/issues/new?title=%5BCh.+9+%E2%80%93+9.6%5D+&body=Page+%3A+https%3A%2F%2Fsabourinch.github.io%2Farduino-sous-le-capot%2FArduino_Livre_09_Input_Capture.html%23comparaison%0A%0A%2A%2ACe+qui+ne+va+pas%2A%2A%0A%28erreur+dans+le+texte%2C+une+figure%2C+un+code%2C+un+probl%C3%A8me+d%E2%80%99affichage%E2%80%A6%29%0A%0A%0A%2A%2ACorrection+propos%C3%A9e%2A%2A%0A%0A" target="_blank" rel="noopener" title="Section 9.6 – Comparer les méthodes de mesure">✎ Signaler une erreur dans cette section</a></p>
@@ -1718,11 +1733,13 @@ void loop() {
 <div class="col">
 <p class="kicker">Chapitre 9 · Section 9.8</p>
 <h2 class="ct">À retenir et QCM</h2>
-<p class="lead">Le tableau suivant résume le fonctionnement et les règles d’utilisation de l’Input Capture. Le questionnaire de la <a href="#fig-9-12">figure 9.12</a> permet de vérifier que les notions sont acquises.</p>
+<p class="lead">Le tableau suivant résume le fonctionnement et les règles d’utilisation de l’Input Capture. Le questionnaire en fin de section permet de vérifier que les notions sont acquises.</p>
 <table class="tb"><thead><tr><th>Élément</th><th>À retenir</th></tr></thead><tbody><tr><td><b>Principe</b></td><td>Au front choisi sur ICPn, le matériel copie TCNTn dans ICRn et met ICFn à 1 (interruption <code>TIMERn_CAPT_vect</code> si ICIEn = 1).</td></tr><tr><td><b>Broches</b></td><td>Uno : D8 (Timer1) · Mega : D49 (Timer4), D48 (Timer5)</td></tr><tr><td><code>TCCRnB</code></td><td>ICNCn : filtre (4 échantillons) · ICESn : 1 = montant, 0 = descendant · CSn2..0 : prédiviseur</td></tr><tr><td><b>Calcul</b></td><td>durée = (ICRn − capture précédente) × N / 16 MHz, sur 16 bits non signés</td></tr><tr><td><b>Largeur d’impulsion</b></td><td>Inverser ICESn dans l’ISR, puis effacer ICFn</td></tr></tbody></table><div class="box ret"><p class="bt">Bonnes habitudes</p><ul><li><b>Mode normal</b> : Pas de mode où ICRn sert de TOP pendant une capture.</li><li><b>Prédiviseur</b> : Le plus petit dont la plage couvre la durée à mesurer.</li><li><b>Débordements</b> : Les compter (TOVn) pour des durées plus longues que 65 536 pas.</li><li><b>Copie atomique</b> : Lire les variables 16 ou 32 bits entre <code>noInterrupts()</code> et <code>interrupts()</code>.</li></ul></div>
+<div class="web-seul">
 <h3><span>9.8.1</span>Se tester</h3>
 <p>Le QCM comporte vingt-deux questions. Choisissez une réponse à la souris ou avec les touches 1 à 4, puis validez avec <b>Entrée</b>. En fin de questionnaire, chaque question manquée renvoie à la section qui donne les explications.</p>
-<figure class="fig wide inter" id="fig-9-12"><div class="ifr" style="aspect-ratio:1696/828"><iframe title="Figure 9.12" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
+</div>
+<figure class="fig wide inter qcm" id="qcm-9"><div class="ifr" style="aspect-ratio:1696/828"><iframe title="QCM du chapitre 9" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;QCM d’évaluation&lt;/title&gt;
 
@@ -1811,7 +1828,7 @@ var $=function(i){return document.getElementById(i)};
 function shuf(a){a=a.slice();for(var i=a.length-1;i&gt;0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function start(mix){order=mix?shuf(Q.map(function(_,i){return i})):Q.map(function(_,i){return i});cur=0;score=0;miss=[];
  $(&#x27;quiz&#x27;).style.display=&#x27;&#x27;;$(&#x27;res&#x27;).style.display=&#x27;none&#x27;;$(&#x27;hint&#x27;).style.display=&#x27;&#x27;;show();}
-var BK={&quot;1&quot;: [&quot;fig-9-1&quot;, &quot;9.1&quot;], &quot;2&quot;: [&quot;fig-9-2&quot;, &quot;9.1&quot;], &quot;3&quot;: [&quot;fig-9-2&quot;, &quot;9.1&quot;], &quot;4&quot;: [&quot;fig-9-3&quot;, &quot;9.2&quot;], &quot;5&quot;: [&quot;fig-9-3&quot;, &quot;9.2&quot;], &quot;6&quot;: [&quot;fig-9-4&quot;, &quot;9.3&quot;], &quot;7&quot;: [&quot;fig-9-5&quot;, &quot;9.3&quot;], &quot;8&quot;: [&quot;fig-9-6&quot;, &quot;9.4&quot;], &quot;9&quot;: [&quot;fig-9-7&quot;, &quot;9.5&quot;], &quot;10&quot;: [&quot;fig-9-8&quot;, &quot;9.5&quot;], &quot;11&quot;: [&quot;fig-9-9&quot;, &quot;9.6&quot;], &quot;12&quot;: [&quot;fig-9-10&quot;, &quot;9.7&quot;], &quot;13&quot;: [&quot;fig-9-11&quot;, &quot;9.7&quot;], &quot;14&quot;: [&quot;bilan&quot;, &quot;9.8&quot;], &quot;15&quot;: [&quot;fig-9-12&quot;, &quot;9.8&quot;], &quot;16&quot;: [&quot;sources&quot;, &quot;9.9&quot;]};function goPage(p){try{var t=BK[p-1];var f=t&amp;&amp;parent.document.getElementById(t[0]);if(f){f.scrollIntoView({behavior:&quot;smooth&quot;});}}catch(e){}}
+var BK={&quot;1&quot;: [&quot;fig-9-1&quot;, &quot;9.1&quot;], &quot;2&quot;: [&quot;fig-9-2&quot;, &quot;9.1&quot;], &quot;3&quot;: [&quot;fig-9-2&quot;, &quot;9.1&quot;], &quot;4&quot;: [&quot;fig-9-3&quot;, &quot;9.2&quot;], &quot;5&quot;: [&quot;fig-9-3&quot;, &quot;9.2&quot;], &quot;6&quot;: [&quot;fig-9-4&quot;, &quot;9.3&quot;], &quot;7&quot;: [&quot;fig-9-5&quot;, &quot;9.3&quot;], &quot;8&quot;: [&quot;fig-9-6&quot;, &quot;9.4&quot;], &quot;9&quot;: [&quot;fig-9-7&quot;, &quot;9.5&quot;], &quot;10&quot;: [&quot;fig-9-8&quot;, &quot;9.5&quot;], &quot;11&quot;: [&quot;fig-9-9&quot;, &quot;9.6&quot;], &quot;12&quot;: [&quot;fig-9-10&quot;, &quot;9.7&quot;], &quot;13&quot;: [&quot;fig-9-11&quot;, &quot;9.7&quot;], &quot;14&quot;: [&quot;bilan&quot;, &quot;9.8&quot;], &quot;15&quot;: [&quot;bilan&quot;, &quot;9.8&quot;], &quot;16&quot;: [&quot;sources&quot;, &quot;9.9&quot;]};function goPage(p){try{var t=BK[p-1];var f=t&amp;&amp;parent.document.getElementById(t[0]);if(f){f.scrollIntoView({behavior:&quot;smooth&quot;});}}catch(e){}}
 function rv(p){return &#x27;&lt;button class=&quot;rv&quot; onclick=&quot;goPage(&#x27;+p+&#x27;)&quot;&gt;&#x27;+(BK[p-1]?&#x27;revoir la section &#x27;+BK[p-1][1]:&#x27;revoir&#x27;)+&#x27;&lt;/button&gt;&#x27;}
 function show(){var it=Q[order[cur]];sel=-1;done=false;map=shuf([0,1,2,3]);
  $(&#x27;num&#x27;).textContent=&#x27;Question &#x27;+(cur+1)+&#x27; / &#x27;+TOT;$(&#x27;sco&#x27;).textContent=&#x27;Score : &#x27;+score;
@@ -1840,7 +1857,7 @@ addEventListener(&#x27;keydown&#x27;,function(e){if(/^[1-4]$/.test(e.key)&amp;&a
 function fit(){var s=Math.min(innerWidth/1920,innerHeight/1080);$(&#x27;stage&#x27;).style.transform=&#x27;translate(-50%,-50%) scale(&#x27;+s+&#x27;)&#x27;}
 addEventListener(&#x27;resize&#x27;,fit);fit();start(false);
 &lt;/script&gt;&lt;style&gt;html,body{overflow:hidden}#stage{left:0!important;top:0!important;transform-origin:0 0!important}&lt;/style&gt;&lt;script&gt;function fit(){var W=1696,H=828,s=Math.min(innerWidth/W,innerHeight/H),ox=(innerWidth-W*s)/2,oy=(innerHeight-H*s)/2;document.getElementById(&quot;stage&quot;).style.transform=&quot;translate(&quot;+ox+&quot;px,&quot;+oy+&quot;px) scale(&quot;+s+&quot;) translate(-112px,-126px)&quot;}addEventListener(&quot;resize&quot;,fit);fit();&lt;/script&gt;&lt;/body&gt;&lt;/html&gt;
-"></iframe></div><figcaption><b>Figure 9.12</b> <span class="badge">interactif</span> – QCM d’évaluation du chapitre 9. <button class="fs" type="button">⤢ Plein écran</button></figcaption></figure>
+"></iframe></div><figcaption><b>QCM</b> <span class="badge">interactif</span> – Vingt-deux questions sur les notions du chapitre. <button class="fs" type="button">⤢ Plein écran</button></figcaption></figure>
 
 <p class="signal"><a href="https://github.com/sabourinch/arduino-sous-le-capot/issues/new?title=%5BCh.+9+%E2%80%93+9.8%5D+&body=Page+%3A+https%3A%2F%2Fsabourinch.github.io%2Farduino-sous-le-capot%2FArduino_Livre_09_Input_Capture.html%23bilan%0A%0A%2A%2ACe+qui+ne+va+pas%2A%2A%0A%28erreur+dans+le+texte%2C+une+figure%2C+un+code%2C+un+probl%C3%A8me+d%E2%80%99affichage%E2%80%A6%29%0A%0A%0A%2A%2ACorrection+propos%C3%A9e%2A%2A%0A%0A" target="_blank" rel="noopener" title="Section 9.8 – À retenir et QCM">✎ Signaler une erreur dans cette section</a></p>
 </div>
@@ -1872,6 +1889,7 @@ addEventListener(&#x27;resize&#x27;,fit);fit();start(false);
 </div>
 
 <p class="signal"><a href="https://github.com/sabourinch/arduino-sous-le-capot/issues/new?title=%5BCh.+9+%E2%80%93+9.9%5D+&body=Page+%3A+https%3A%2F%2Fsabourinch.github.io%2Farduino-sous-le-capot%2FArduino_Livre_09_Input_Capture.html%23sources%0A%0A%2A%2ACe+qui+ne+va+pas%2A%2A%0A%28erreur+dans+le+texte%2C+une+figure%2C+un+code%2C+un+probl%C3%A8me+d%E2%80%99affichage%E2%80%A6%29%0A%0A%0A%2A%2ACorrection+propos%C3%A9e%2A%2A%0A%0A" target="_blank" rel="noopener" title="Section 9.9 – Sources et références">✎ Signaler une erreur dans cette section</a></p>
+<div class="partage"><span>Ce chapitre vous a été utile ?</span> <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Fsabourinch.github.io%2Farduino-sous-le-capot%2FArduino_Livre_09_Input_Capture.html" target="_blank" rel="noopener"><b>in</b> Partager sur LinkedIn</a></div>
 <div class="chnav"><a href="Arduino_Livre_08_Entrees_analogiques.html">‹ Chapitre 8</a><a class="c" href="Arduino_Livre_Sommaire.html">⌂ Sommaire du livre</a><a href="Arduino_Livre_10_Energie_Watchdog.html">Chapitre 10 – Économie d’énergie et chien de garde ›</a></div></div>
 </article>
 </main>
