@@ -78,7 +78,7 @@ pre{margin:auto 0 0;background:var(--cream);border:1px solid #E6E2D6;border-radi
 @media (max-width:1100px){.rules{grid-template-columns:1fr 1fr}.ba{grid-template-columns:1fr}.ba .list{flex-direction:row;flex-wrap:wrap}.ba .list button{flex:1 1 200px}}
 @media (max-width:700px){.page{padding:26px 16px}h1{font-size:30px}.rules{grid-template-columns:1fr}.ck .cols{columns:1}}
 </style><script data-goatcounter="https://book-github-chs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
-<nav class="top" aria-label="Navigation"><b>Arduino - Annexe 5 : Bonnes pratiques C</b><span class="sp"></span><a href="Arduino_Livre_Sommaire.html" class="home" title="Retour au sommaire du livre">⌂<span class="tx"> Sommaire du livre</span></a></nav>
+<nav class="top" aria-label="Navigation"><b>Arduino - Annexe 5 : Bonnes pratiques C</b><span class="sp"></span><a class="simu" href="Arduino_Livre_Simulateur.html" target="simulateur" title="Ouvrir le simulateur dans un autre onglet">Simulateur</a><a href="Arduino_Livre_Sommaire.html" class="home" title="Retour au sommaire du livre">⌂<span class="tx"> Sommaire du livre</span></a></nav>
 <main><div class="page">
 <p class="kick">Annexe 5</p>
 <h1>Bonnes pratiques et règles d’écriture d’un programme C</h1>
@@ -176,4 +176,10 @@ function cnt(){var b=document.querySelectorAll('#cl input'),n=0;st=[];[].forEach
 [].forEach.call(document.querySelectorAll('#cl input'),function(x){x.onchange=cnt});
 document.getElementById('rs').onclick=function(){[].forEach.call(document.querySelectorAll('#cl input'),function(x){x.checked=false});cnt()};
 cnt();
-</script></body></html>
+</script><script>
+addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target="simulateur"]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var w=window.open('','simulateur'),vide;if(!w)return;e.preventDefault();
+  try{vide=w.location.href=='about:blank'}catch(x){vide=false}
+  if(vide||a.hash)w.location.href=a.href;w.focus();});
+</script>
+</body></html>

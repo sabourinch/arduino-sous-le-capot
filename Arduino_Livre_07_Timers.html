@@ -225,6 +225,10 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 .chnav a.c{color:var(--ink)}
 .book .tb td code{white-space:nowrap}
 .book pre.code .kw{color:#F2B544}.book pre.code .nb{color:#F6C38A}
+.book div.essai{font-family:'DM Sans',Arial,sans-serif;font-size:14.5px;line-height:1.4;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;text-align:left;margin:-.5em 0 1.6em}
+.book div.essai a{flex:none;color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--teal);border-radius:999px;padding:4px 14px}
+.book div.essai a:hover,.book div.essai a:focus-visible{background:var(--teal);color:#fff}
+@media print{.book div.essai{display:none}}
 .book sub,.book sup{line-height:0}
 .biblio h4{margin:0 0 8px!important}
 .reg{font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:14px;border-collapse:collapse;margin:.4em auto 1.4em}
@@ -235,7 +239,7 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 
 </style><meta property="og:type" content="book"><meta property="og:title" content="Chapitre 7 – Les timers · Arduino sous le capot"><meta property="og:description" content="Chapitre 7 du livre en ligne et gratuit « Arduino sous le capot » : Les timers. Du croquis Arduino aux registres de l’ATmega328P et de l’ATmega2560, avec figures interactives, exercices corrigés et QCM."><meta property="og:url" content="https://sabourinch.github.io/arduino-sous-le-capot/Arduino_Livre_07_Timers.html"><meta property="og:image" content="https://sabourinch.github.io/arduino-sous-le-capot/apercu-linkedin.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><script data-goatcounter="https://book-github-chs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <nav class="top" aria-label="Navigation">
-<b>Arduino - Timers</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Principe</a><a href="#partie-2" data-a="2" data-b="2">Les modes en détail</a><a href="#partie-3" data-a="3" data-b="3">Programmer</a><a href="#partie-4" data-a="4" data-b="4">Exemples</a><a href="#partie-5" data-a="5" data-b="5">Évaluation et ressources</a><span class="sp"></span><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
+<b>Arduino - Timers</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Principe</a><a href="#partie-2" data-a="2" data-b="2">Les modes en détail</a><a href="#partie-3" data-a="3" data-b="3">Programmer</a><a href="#partie-4" data-a="4" data-b="4">Exemples</a><a href="#partie-5" data-a="5" data-b="5">Évaluation et ressources</a><span class="sp"></span><a class="simu" href="Arduino_Livre_Simulateur.html" target="simulateur" title="Ouvrir le simulateur dans un autre onglet">Simulateur</a><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
 </nav>
 <main>
 <article class="book front" id="ouverture" data-k="0" data-lab="Chapitre 7">
@@ -1001,6 +1005,7 @@ ISR(TIMER1_OVF_vect) {
   digitalWrite(13, !digitalRead(13));
 }
 void loop() { }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=7-normalctc-1" target="simulateur">▶ Essayer</a></div>
 <p>Cette technique a un défaut : le temps qui s’écoule entre le débordement et l’écriture de TCNT dans l’ISR s’ajoute à chaque période. Le mode CTC l’évite.</p>
 <h3><span>7.5.2</span>Mode CTC</h3>
 <p>La <a href="#fig-7-8">figure 7.8</a> simule ce mode.</p>
@@ -1147,6 +1152,7 @@ void setup() {
 }
 ISR(TIMER2_COMPA_vect) { ms++; }  <span class="cm">// 1 000 fois par seconde</span>
 void loop() { }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=7-normalctc-2" target="simulateur">▶ Essayer</a><span>Ouvrez « Timer 2 » dans l’onglet « Registres ».</span></div>
 <div class="box warn"><p class="bt">Attention</p><p><code>tone()</code> utilise aussi le Timer2 : ce programme et <code>tone()</code> ne peuvent pas coexister.</p></div>
 
 <p class="signal"><a href="https://github.com/sabourinch/arduino-sous-le-capot/issues/new?title=%5BCh.+7+%E2%80%93+7.5%5D+&body=Page+%3A+https%3A%2F%2Fsabourinch.github.io%2Farduino-sous-le-capot%2FArduino_Livre_07_Timers.html%23normalctc%0A%0A%2A%2ACe+qui+ne+va+pas%2A%2A%0A%28erreur+dans+le+texte%2C+une+figure%2C+un+code%2C+un+probl%C3%A8me+d%E2%80%99affichage%E2%80%A6%29%0A%0A%0A%2A%2ACorrection+propos%C3%A9e%2A%2A%0A%0A" target="_blank" rel="noopener" title="Section 7.5 – Modes normal et CTC">✎ Signaler une erreur dans cette section</a></p>
@@ -1622,6 +1628,7 @@ void loop() {
     Serial.println("Une seconde de plus");
   }
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=7-periodique-1" target="simulateur">▶ Essayer</a></div>
 <p>Le programme principal reste libre : <code>loop()</code> ne fait qu’afficher. La précision dépend cependant de l’oscillateur de la carte, de l’ordre de quelques centaines de ppm pour le résonateur de la Uno ; pour une vraie horloge, on utilise un module temps réel comme le DS3231 (<a href="Arduino_Livre_05_Liaisons_series.html">chapitre 5</a>).</p>
 <h3><span>7.8.2</span>Une base de temps de 1 ms</h3>
 <p>La <a href="#fig-7-13">figure 7.13</a> présente cette base de temps et un calculateur de période.</p>
@@ -1882,6 +1889,7 @@ void loop() { }                             <span class="cm">// rien : le timer 
 void frequence(unsigned long f) {
   OCR1A = 16000000UL / (16UL * f) - 1;
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=7-signaux-1" target="simulateur">▶ Essayer</a><span>Uno. L’oscilloscope mesure 1 kHz sur D9.</span></div>
 <p>Une période du signal correspond à deux égalités : la sortie passe à 1 à la première, à 0 à la seconde. Contrairement à <code>tone()</code>, qui bascule la broche dans une routine d’interruption, le signal est fabriqué par le matériel : aucune charge pour le processeur et aucune gigue.</p>
 <h3><span>7.9.2</span>Une PWM à 25 kHz pour un ventilateur</h3>
 <p>La <a href="#fig-7-15">figure 7.15</a> montre le montage et le réglage du Timer1.</p>
@@ -1993,6 +2001,7 @@ void loop() {
   OCR1A = map(analogRead(A0), 0, 1023, 0, 639);   <span class="cm">// vitesse</span>
   delay(50);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=7-signaux-2" target="simulateur">▶ Essayer</a><span>Uno. Tournez le potentiomètre : la fréquence reste à 25 kHz, le rapport cyclique change.</span></div>
 <p>Pourquoi ne pas utiliser <code>analogWrite()</code> ? À 490 Hz, le moteur siffle. À 25 kHz, la fréquence est inaudible ; c’est aussi la valeur prévue par la norme des ventilateurs de PC à quatre fils. La résolution passe en outre à 640 pas, contre 256. Le ventilateur est alimenté en 12 V à part, les masses sont reliées, et D9 attaque l’entrée PWM du ventilateur.</p>
 <div class="ex"><p class="et">Exercices</p>
 <details><summary><b>1.</b> Avec le programme du signal carré, quelle valeur donner à OCR1A pour obtenir un La à 440 Hz ? Quelle fréquence obtient-on réellement ?</summary><p>OCR1A = 16 000 000 / (16 × 440) − 1 ≈ 2 271,7 − 1 : on prend 2 272 − 1 = <b>2 271</b>. Fréquence obtenue : 16 MHz / (16 × 2 272) ≈ 440,1 Hz.</p></details>
@@ -2198,6 +2207,12 @@ document.querySelectorAll('.fig button.fs').forEach(function(b){
 });
 mark(0);
 })();
+</script>
+<script>
+addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target="simulateur"]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var w=window.open('','simulateur'),vide;if(!w)return;e.preventDefault();
+  try{vide=w.location.href=='about:blank'}catch(x){vide=false}
+  if(vide||a.hash)w.location.href=a.href;w.focus();});
 </script>
 <script>(function(){var st=document.getElementById('embedded-fonts');if(!st)return;var css=st.textContent;
 function inj(f){try{var d=f.contentDocument;if(!d||!d.head||d.getElementById('embedded-fonts'))return;var s=d.createElement('style');s.id='embedded-fonts';s.textContent=css;d.head.insertBefore(s,d.head.firstChild);}catch(e){}}

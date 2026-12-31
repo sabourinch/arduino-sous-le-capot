@@ -225,6 +225,10 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 .chnav a.c{color:var(--ink)}
 .book .tb td code{white-space:nowrap}
 .book pre.code .kw{color:#F2B544}.book pre.code .nb{color:#F6C38A}
+.book div.essai{font-family:'DM Sans',Arial,sans-serif;font-size:14.5px;line-height:1.4;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;text-align:left;margin:-.5em 0 1.6em}
+.book div.essai a{flex:none;color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--teal);border-radius:999px;padding:4px 14px}
+.book div.essai a:hover,.book div.essai a:focus-visible{background:var(--teal);color:#fff}
+@media print{.book div.essai{display:none}}
 .book sub,.book sup{line-height:0}
 .biblio h4{margin:0 0 8px!important}
 .reg{font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:14px;border-collapse:collapse;margin:.4em auto 1.4em}
@@ -235,7 +239,7 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 
 </style><meta property="og:type" content="book"><meta property="og:title" content="Chapitre 10 – Économie d’énergie et chien de garde · Arduino sous le capot"><meta property="og:description" content="Chapitre 10 du livre en ligne et gratuit « Arduino sous le capot » : Économie d’énergie et chien de garde. Du croquis Arduino aux registres de l’ATmega328P et de l’ATmega2560, avec figures interactives, exercices corrigés et QCM."><meta property="og:url" content="https://sabourinch.github.io/arduino-sous-le-capot/Arduino_Livre_10_Energie_Watchdog.html"><meta property="og:image" content="https://sabourinch.github.io/arduino-sous-le-capot/apercu-linkedin.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><script data-goatcounter="https://book-github-chs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <nav class="top" aria-label="Navigation">
-<b>Arduino - Énergie et chien de garde</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Économie d’énergie</a><a href="#partie-2" data-a="2" data-b="2">Chien de garde</a><a href="#partie-3" data-a="3" data-b="3">Applications</a><a href="#partie-4" data-a="4" data-b="4">Évaluation et ressources</a><span class="sp"></span><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
+<b>Arduino - Énergie et chien de garde</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Économie d’énergie</a><a href="#partie-2" data-a="2" data-b="2">Chien de garde</a><a href="#partie-3" data-a="3" data-b="3">Applications</a><a href="#partie-4" data-a="4" data-b="4">Évaluation et ressources</a><span class="sp"></span><a class="simu" href="Arduino_Livre_Simulateur.html" target="simulateur" title="Ouvrir le simulateur dans un autre onglet">Simulateur</a><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
 </nav>
 <main>
 <article class="book front" id="ouverture" data-k="0" data-lab="Chapitre 10">
@@ -878,6 +882,7 @@ void loop() {
   sleep_cpu();                                  <span class="cm">// dort jusqu’à l’appui</span>
   sleep_disable();
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=10-reduire-1" target="simulateur">▶ Essayer</a><span>Après 2 s, le microcontrôleur dort : un appui le réveille.</span></div>
 <div class="box warn"><p class="bt">Attention</p><p>En Power-down, INT0 et INT1 ne réveillent que sur un <b>niveau bas</b> (<code>LOW</code>), pas sur un front : l’horloge nécessaire à la détection des fronts est arrêtée. C’est pourquoi l’interruption est attachée en mode <code>LOW</code> juste avant la veille, puis détachée dans la routine, sans quoi elle se redéclencherait sans cesse tant que le bouton est appuyé (<a href="Arduino_Livre_06_Interruptions.html">chapitre 6</a>). Les interruptions PCINT, elles, réveillent sur tout changement d’état.</p></div>
 <div class="ex"><p class="et">Exercices</p>
 <details><summary><b>1.</b> Un montage dort en Power-down mais une LED témoin reste allumée à travers 1 kΩ. Quelle autonomie a-t-il avec 2 000 mAh ? Et sans la LED ?</summary><p>Avec la LED : environ 3 mA, soit 2 000 / 3 ≈ 667 h, moins d’un mois. Sans la LED, à 0,36 µA, l’autonomie théorique se compte en centaines d’années : c’est l’autodécharge de la pile qui la limite.</p></details>
@@ -1605,6 +1610,12 @@ document.querySelectorAll('.fig button.fs').forEach(function(b){
 });
 mark(0);
 })();
+</script>
+<script>
+addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target="simulateur"]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var w=window.open('','simulateur'),vide;if(!w)return;e.preventDefault();
+  try{vide=w.location.href=='about:blank'}catch(x){vide=false}
+  if(vide||a.hash)w.location.href=a.href;w.focus();});
 </script>
 <script>(function(){var st=document.getElementById('embedded-fonts');if(!st)return;var css=st.textContent;
 function inj(f){try{var d=f.contentDocument;if(!d||!d.head||d.getElementById('embedded-fonts'))return;var s=d.createElement('style');s.id='embedded-fonts';s.textContent=css;d.head.insertBefore(s,d.head.firstChild);}catch(e){}}

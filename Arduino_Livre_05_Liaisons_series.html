@@ -225,6 +225,10 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 .chnav a.c{color:var(--ink)}
 .book .tb td code{white-space:nowrap}
 .book pre.code .kw{color:#F2B544}.book pre.code .nb{color:#F6C38A}
+.book div.essai{font-family:'DM Sans',Arial,sans-serif;font-size:14.5px;line-height:1.4;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;text-align:left;margin:-.5em 0 1.6em}
+.book div.essai a{flex:none;color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--teal);border-radius:999px;padding:4px 14px}
+.book div.essai a:hover,.book div.essai a:focus-visible{background:var(--teal);color:#fff}
+@media print{.book div.essai{display:none}}
 .book sub,.book sup{line-height:0}
 .biblio h4{margin:0 0 8px!important}
 .reg{font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:14px;border-collapse:collapse;margin:.4em auto 1.4em}
@@ -235,7 +239,7 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 
 </style><meta property="og:type" content="book"><meta property="og:title" content="Chapitre 5 – Les liaisons séries · Arduino sous le capot"><meta property="og:description" content="Chapitre 5 du livre en ligne et gratuit « Arduino sous le capot » : Les liaisons séries. Du croquis Arduino aux registres de l’ATmega328P et de l’ATmega2560, avec figures interactives, exercices corrigés et QCM."><meta property="og:url" content="https://sabourinch.github.io/arduino-sous-le-capot/Arduino_Livre_05_Liaisons_series.html"><meta property="og:image" content="https://sabourinch.github.io/arduino-sous-le-capot/apercu-linkedin.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><script data-goatcounter="https://book-github-chs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <nav class="top" aria-label="Navigation">
-<b>Arduino - Communications séries</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Généralités</a><a href="#partie-2" data-a="2" data-b="2">UART / RS232</a><a href="#partie-3" data-a="3" data-b="3">I²C</a><a href="#partie-4" data-a="4" data-b="4">OneWire</a><a href="#partie-5" data-a="5" data-b="5">SPI</a><a href="#partie-6" data-a="6" data-b="6">Synthèse et évaluation</a><span class="sp"></span><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
+<b>Arduino - Communications séries</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Généralités</a><a href="#partie-2" data-a="2" data-b="2">UART / RS232</a><a href="#partie-3" data-a="3" data-b="3">I²C</a><a href="#partie-4" data-a="4" data-b="4">OneWire</a><a href="#partie-5" data-a="5" data-b="5">SPI</a><a href="#partie-6" data-a="6" data-b="6">Synthèse et évaluation</a><span class="sp"></span><a class="simu" href="Arduino_Livre_Simulateur.html" target="simulateur" title="Ouvrir le simulateur dans un autre onglet">Simulateur</a><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
 </nav>
 <main>
 <article class="book front" id="ouverture" data-k="0" data-lab="Chapitre 5">
@@ -729,6 +733,7 @@ void loop() {
     }
   }
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=5-serial-1" target="simulateur">▶ Essayer</a><span>Tapez 1 ou 0 dans le moniteur série.</span></div>
 <p><b>Relier deux cartes Mega.</b> Le TX1 (D18) de l’émettrice est relié au RX1 (D19) de la réceptrice, et les masses sont communes. L’émettrice envoie la valeur d’un potentiomètre sous forme de texte ; la réceptrice la relit avec <code>parseInt()</code> et la transmet au PC :</p>
 <pre class="code"><span class="cm">// Émettrice</span>
 void setup() { Serial1.begin(9600); }
@@ -1103,6 +1108,7 @@ void loop() {
   }
   delay(1000);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=5-wire-1" target="simulateur">▶ Essayer</a><span>Le module à l’adresse 0x68 est ici une horloge DS3231 : le registre 0 donne les secondes.</span></div>
 <h3><span>5.5.2</span>Le scanner I²C</h3>
 <p>Ce petit programme essaie toutes les adresses utilisables et affiche celles qui répondent par un ACK. C’est le premier programme à lancer avec un nouveau module : l’adresse réelle diffère parfois de la documentation (0x27 ou 0x3F pour un écran LCD).</p>
 <pre class="code">#include &lt;Wire.h&gt;
@@ -1118,6 +1124,7 @@ void setup() {
   }
 }
 void loop() { }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=5-wire-2" target="simulateur">▶ Essayer</a><span>Deux modules sont branchés : un écran LCD et une horloge.</span></div>
 <div class="box warn"><p class="bt">Attention</p><p>Le tampon de Wire fait 32 octets : on ne peut pas transmettre plus de 32 octets en une transmission. <code>Wire.setClock(400000);</code> passe le bus à 400 kHz, si tous les esclaves le supportent.</p></div>
 <h3><span>5.5.3</span>Exemple : une horloge sur écran LCD</h3>
 <figure class="fig wide inter" id="fig-5-10"><div class="ifr" style="aspect-ratio:1696/726"><iframe title="Figure 5.10" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
@@ -1246,6 +1253,7 @@ void loop() {
   lcd.print(txt);
   delay(500);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=5-wire-3" target="simulateur">▶ Essayer</a><span>L’onglet « Bus » traduit les échanges avec les deux modules.</span></div>
 <p>Le DS3231 code l’heure en <b>BCD</b> (<i>Binary Coded Decimal</i>) : chaque chiffre décimal occupe un quartet, si bien que 0x34 se lit « 3 » et « 4 ». La fonction <code>bcd()</code> sépare les deux chiffres avec un décalage et un masque (<a href="Arduino_Livre_03_ES_numeriques_PWM.html">chapitre 3</a>). La bibliothèque <i>LiquidCrystal I2C</i> est à installer depuis le gestionnaire de bibliothèques ; selon sa version, <code>lcd.begin()</code> remplace <code>lcd.init()</code>.</p>
 <div class="ex"><p class="et">Exercices</p>
 <details><summary><b>1.</b> Le maître veut lire l’esclave d’adresse 0x68. Quel octet envoie-t-il juste après le START ?</summary><p>L’adresse décalée d’un rang vers la gauche, suivie du bit R/W = 1 : (0x68 &lt;&lt; 1) | 1 = 0xD1. Pour une écriture, ce serait 0xD0.</p></details>
@@ -1542,6 +1550,7 @@ void loop() {
   Serial.println(" °C");
   delay(1000);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=5-onewire-1" target="simulateur">▶ Essayer</a><span>Cliquez sur le capteur pour changer la température.</span></div>
 <p>Il s’appuie sur les bibliothèques <i>OneWire</i> et <i>DallasTemperature</i>, qui s’installent depuis le gestionnaire de bibliothèques. <code>requestTemperatures()</code> enchaîne reset, 0xCC et 0x44, puis attend la fin de la conversion ; <code>getTempCByIndex(0)</code> sélectionne le premier capteur, envoie 0xBE, lit le bloc et vérifie le CRC (<a href="#fig-5-13">figure 5.13</a>). Le DS18B20 mesure de −55 à +125 °C, avec une précision de ±0,5 °C entre −10 et +85 °C et une résolution réglable de 9 à 12 bits. Il se câble en trois fils : GND, DQ (avec 4,7 kΩ vers le 5 V) et VDD.</p>
 <div class="ex"><p class="et">Exercices</p>
 <details><summary><b>1.</b> Les octets 0 et 1 du scratchpad valent 0x91 et 0x01. Quelle est la température ?</summary><p>L’octet 1 est le poids fort : 0x0191 = 401. 401 / 16 = 25,0625 °C.</p></details>
@@ -2213,6 +2222,12 @@ document.querySelectorAll('.fig button.fs').forEach(function(b){
 });
 mark(0);
 })();
+</script>
+<script>
+addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target="simulateur"]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var w=window.open('','simulateur'),vide;if(!w)return;e.preventDefault();
+  try{vide=w.location.href=='about:blank'}catch(x){vide=false}
+  if(vide||a.hash)w.location.href=a.href;w.focus();});
 </script>
 <script>(function(){var st=document.getElementById('embedded-fonts');if(!st)return;var css=st.textContent;
 function inj(f){try{var d=f.contentDocument;if(!d||!d.head||d.getElementById('embedded-fonts'))return;var s=d.createElement('style');s.id='embedded-fonts';s.textContent=css;d.head.insertBefore(s,d.head.firstChild);}catch(e){}}

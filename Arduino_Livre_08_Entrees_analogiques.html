@@ -225,6 +225,10 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 .chnav a.c{color:var(--ink)}
 .book .tb td code{white-space:nowrap}
 .book pre.code .kw{color:#F2B544}.book pre.code .nb{color:#F6C38A}
+.book div.essai{font-family:'DM Sans',Arial,sans-serif;font-size:14.5px;line-height:1.4;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;text-align:left;margin:-.5em 0 1.6em}
+.book div.essai a{flex:none;color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--teal);border-radius:999px;padding:4px 14px}
+.book div.essai a:hover,.book div.essai a:focus-visible{background:var(--teal);color:#fff}
+@media print{.book div.essai{display:none}}
 .book sub,.book sup{line-height:0}
 .biblio h4{margin:0 0 8px!important}
 .reg{font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:14px;border-collapse:collapse;margin:.4em auto 1.4em}
@@ -235,7 +239,7 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 
 </style><meta property="og:type" content="book"><meta property="og:title" content="Chapitre 8 – Les entrées analogiques · Arduino sous le capot"><meta property="og:description" content="Chapitre 8 du livre en ligne et gratuit « Arduino sous le capot » : Les entrées analogiques. Du croquis Arduino aux registres de l’ATmega328P et de l’ATmega2560, avec figures interactives, exercices corrigés et QCM."><meta property="og:url" content="https://sabourinch.github.io/arduino-sous-le-capot/Arduino_Livre_08_Entrees_analogiques.html"><meta property="og:image" content="https://sabourinch.github.io/arduino-sous-le-capot/apercu-linkedin.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><script data-goatcounter="https://book-github-chs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <nav class="top" aria-label="Navigation">
-<b>Arduino - Entrées analogiques</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Principe</a><a href="#partie-2" data-a="2" data-b="2">Avec Arduino</a><a href="#partie-3" data-a="3" data-b="3">Avec les registres</a><a href="#partie-4" data-a="4" data-b="4">Exemples et évaluation</a><span class="sp"></span><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
+<b>Arduino - Entrées analogiques</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Principe</a><a href="#partie-2" data-a="2" data-b="2">Avec Arduino</a><a href="#partie-3" data-a="3" data-b="3">Avec les registres</a><a href="#partie-4" data-a="4" data-b="4">Exemples et évaluation</a><span class="sp"></span><a class="simu" href="Arduino_Livre_Simulateur.html" target="simulateur" title="Ouvrir le simulateur dans un autre onglet">Simulateur</a><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
 </nav>
 <main>
 <article class="book front" id="ouverture" data-k="0" data-lab="Chapitre 8">
@@ -722,6 +726,7 @@ void loop() {
   Serial.print(pc);    Serial.println(" %");
   delay(200);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=8-analogread-1" target="simulateur">▶ Essayer</a><span>Cliquez sur le potentiomètre et changez sa position.</span></div>
 <p>Le potentiomètre est branché entre 5 V et GND, son curseur sur A0 (<a href="#fig-8-5">figure 8.5</a>). Il n’est pas nécessaire d’appeler <code>pinMode()</code> : les broches A0 à A5 sont des entrées au démarrage. La fonction <code>map()</code> convertit proportionnellement une plage de valeurs en une autre.</p>
 <div class="box warn"><p class="bt">Attention – La division entière</p><p><code>n * 5 / 1024</code> est un calcul entre entiers, qui ne donne que 0, 1, 2, 3 ou 4. Il faut écrire <code>5.0</code> pour que le calcul se fasse en virgule flottante et conserve les décimales.</p></div>
 <p>Le <b>traceur série</b> de l’IDE (menu <i>Outils</i>) affiche les valeurs envoyées sous forme de courbe : c’est l’outil idéal pour observer l’évolution d’une mesure.</p>
@@ -954,6 +959,7 @@ void loop() {
   Serial.println(" °C");
   delay(500);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=8-capteurs-1" target="simulateur">▶ Essayer</a><span>Uno. Cliquez sur le capteur pour changer la température.</span></div>
 <p>Avec 1,1 V, un pas vaut 1,07 mV, soit 0,1 °C ; la plage mesurable va de 0 à 110 °C.</p>
 <p>Le <a href="#tab-8-2">tableau 8.2</a> compare les capteurs de température analogiques courants.</p>
 <div class="tableau" id="tab-8-2"><p class="tabcap"><b>Tableau 8.2</b> – Capteurs de température analogiques</p><table class="tb"><thead><tr><th>Capteur</th><th>Sortie</th><th>Conversion</th></tr></thead><tbody>
@@ -1565,6 +1571,7 @@ void loop() {
   digitalWrite(LAMPE, allumee);
   delay(100);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=8-exemples-1" target="simulateur">▶ Essayer</a><span>Un module à photorésistance remplace le pont. Changez l’éclairement.</span></div>
 <p>Avec un seul seuil, au crépuscule, la mesure bruitée oscille autour de la limite : la lampe clignote. Deux seuils séparés éliminent ce défaut : une fois allumée, la lampe ne s’éteint que lorsque la lumière a nettement augmenté (<a href="#fig-8-11">figure 8.11</a>). L’écart entre les deux seuils s’appelle l’<b>hystérésis</b>.</p>
 <div class="box def"><p class="bt">Définition – Hystérésis</p><p>Écart entre le seuil de basculement dans un sens et le seuil de retour. Il évite les basculements répétés lorsque la grandeur mesurée, bruitée, fluctue autour d’un seuil unique.</p></div>
 <h3><span>8.8.2</span>Voltmètre de batterie de 0 à 15 V</h3>
@@ -1688,6 +1695,7 @@ void loop() {
   Serial.println(" V");
   delay(500);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=8-exemples-2" target="simulateur">▶ Essayer</a><span>La tension mesurée est ici le 5 V de la carte.</span></div>
 <p>La résolution vaut 4,88 mV × 3 ≈ 15 mV. La précision dépend de V<sub>réf</sub> et des résistances : on mesure le 5 V réel de la carte au multimètre pour corriger <code>VREF</code>, et l’on utilise des résistances à 1 %. L’impédance du pont, 20 kΩ // 10 kΩ ≈ 6,7 kΩ, est proche de la limite de 10 kΩ : un condensateur de 100 nF entre A0 et GND est recommandé.</p>
 <div class="ex"><p class="et">Exercices</p>
 <details><summary><b>1.</b> Dimensionnez un pont diviseur pour mesurer une tension de 0 à 24 V.</summary><p>Il faut un rapport d’au moins 24 / 5 = 4,8. Avec R<sub>bas</sub> = 10 kΩ, R<sub>haut</sub> = 39 kΩ donne un rapport de 4,9 : 24 V produisent 4,9 V sur A0. La résolution est d’environ 24 mV.</p></details>
@@ -1885,6 +1893,12 @@ document.querySelectorAll('.fig button.fs').forEach(function(b){
 });
 mark(0);
 })();
+</script>
+<script>
+addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target="simulateur"]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var w=window.open('','simulateur'),vide;if(!w)return;e.preventDefault();
+  try{vide=w.location.href=='about:blank'}catch(x){vide=false}
+  if(vide||a.hash)w.location.href=a.href;w.focus();});
 </script>
 <script>(function(){var st=document.getElementById('embedded-fonts');if(!st)return;var css=st.textContent;
 function inj(f){try{var d=f.contentDocument;if(!d||!d.head||d.getElementById('embedded-fonts'))return;var s=d.createElement('style');s.id='embedded-fonts';s.textContent=css;d.head.insertBefore(s,d.head.firstChild);}catch(e){}}

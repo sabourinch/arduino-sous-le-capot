@@ -225,6 +225,10 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 .chnav a.c{color:var(--ink)}
 .book .tb td code{white-space:nowrap}
 .book pre.code .kw{color:#F2B544}.book pre.code .nb{color:#F6C38A}
+.book div.essai{font-family:'DM Sans',Arial,sans-serif;font-size:14.5px;line-height:1.4;color:var(--mut);display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;text-align:left;margin:-.5em 0 1.6em}
+.book div.essai a{flex:none;color:var(--teal);font-weight:700;text-decoration:none;border:1px solid var(--teal);border-radius:999px;padding:4px 14px}
+.book div.essai a:hover,.book div.essai a:focus-visible{background:var(--teal);color:#fff}
+@media print{.book div.essai{display:none}}
 .book sub,.book sup{line-height:0}
 .biblio h4{margin:0 0 8px!important}
 .reg{font-family:ui-monospace,Consolas,'Courier New',monospace;font-size:14px;border-collapse:collapse;margin:.4em auto 1.4em}
@@ -235,7 +239,7 @@ nav.top a.home:hover{background:var(--gold);color:var(--ink)}
 
 </style><meta property="og:type" content="book"><meta property="og:title" content="Chapitre 6 – Les interruptions externes · Arduino sous le capot"><meta property="og:description" content="Chapitre 6 du livre en ligne et gratuit « Arduino sous le capot » : Les interruptions externes. Du croquis Arduino aux registres de l’ATmega328P et de l’ATmega2560, avec figures interactives, exercices corrigés et QCM."><meta property="og:url" content="https://sabourinch.github.io/arduino-sous-le-capot/Arduino_Livre_06_Interruptions.html"><meta property="og:image" content="https://sabourinch.github.io/arduino-sous-le-capot/apercu-linkedin.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:locale" content="fr_FR"><meta name="twitter:card" content="summary_large_image"><script data-goatcounter="https://book-github-chs.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script></head><body>
 <nav class="top" aria-label="Navigation">
-<b>Arduino - Interruptions</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Principe</a><a href="#partie-2" data-a="2" data-b="2">Avec Arduino</a><a href="#partie-3" data-a="3" data-b="3">Avec les registres</a><a href="#partie-4" data-a="4" data-b="4">Le mot-clé volatile</a><a href="#partie-5" data-a="5" data-b="5">Exemples</a><a href="#partie-6" data-a="6" data-b="6">Évaluation et ressources</a><span class="sp"></span><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
+<b>Arduino - Interruptions</b><a href="Arduino_Livre_Sommaire.html" class="home" title="Sommaire du livre">⌂<span class="tx"> Sommaire</span></a><a href="#ouverture" data-a="0" data-b="0">Ouverture</a><a href="#partie-1" data-a="1" data-b="1">Principe</a><a href="#partie-2" data-a="2" data-b="2">Avec Arduino</a><a href="#partie-3" data-a="3" data-b="3">Avec les registres</a><a href="#partie-4" data-a="4" data-b="4">Le mot-clé volatile</a><a href="#partie-5" data-a="5" data-b="5">Exemples</a><a href="#partie-6" data-a="6" data-b="6">Évaluation et ressources</a><span class="sp"></span><a class="simu" href="Arduino_Livre_Simulateur.html" target="simulateur" title="Ouvrir le simulateur dans un autre onglet">Simulateur</a><button id="prev" aria-label="Section précédente">‹</button><span class="pg" id="pgn"></span><button id="next" aria-label="Section suivante">›</button>
 </nav>
 <main>
 <article class="book front" id="ouverture" data-k="0" data-lab="Chapitre 6">
@@ -739,6 +743,7 @@ void loop() {
     Serial.println("Appui !");     <span class="cm">// travail long ici</span>
   }
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=6-attach-1" target="simulateur">▶ Essayer</a><span>Appuyez sur le bouton. Les rebonds provoquent parfois plusieurs messages.</span></div>
 <div class="ex"><p class="et">Exercices</p>
 <details><summary><b>1.</b> Un capteur de choc tire sa sortie à 0 V à chaque choc. Il est câblé sur D19 d’une Mega. Écrivez l’appel à <code>attachInterrupt()</code>.</summary><p><code>pinMode(19, INPUT_PULLUP); attachInterrupt(digitalPinToInterrupt(19), choc, FALLING);</code> – <code>digitalPinToInterrupt(19)</code> renvoie 4, mais il est inutile de le savoir.</p></details>
 <details><summary><b>2.</b> Pourquoi le modèle drapeau est-il préférable à un <code>Serial.println()</code> dans l’ISR ?</summary><p>À 9 600 bauds, « Appui ! » et le retour à la ligne représentent 9 octets, soit plus de 9 ms. Pendant tout ce temps, les autres interruptions seraient bloquées, dont celle du Timer0 (<code>millis()</code>) et celle de réception série. Le drapeau rend l’ISR quasi instantanée.</p></details>
@@ -1228,6 +1233,7 @@ void loop() {
   Serial.println(compteur);
   delay(200);                           <span class="cm">// autre travail : capteur aveugle</span>
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=6-compteur-1" target="simulateur">▶ Essayer</a><span>Un générateur envoie 20 impulsions par seconde : beaucoup sont manquées.</span></div>
 <p>Le second confie le comptage à une interruption. Le <code>delay(200)</code> ne gêne plus rien :</p>
 <pre class="code">const int CAPTEUR = 2;
 volatile unsigned long compteur = 0;
@@ -1246,6 +1252,7 @@ void loop() {
   Serial.println(copie);
   delay(200);                           <span class="cm">// ne gêne plus le comptage</span>
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=6-compteur-2" target="simulateur">▶ Essayer</a><span>Le même générateur, 20 impulsions par seconde : aucune n’est manquée.</span></div>
 <figure class="fig wide inter" id="fig-6-11"><div class="ifr" style="aspect-ratio:1696/726"><iframe title="Figure 6.11" loading="lazy" srcdoc="&lt;!DOCTYPE html&gt;
 &lt;html lang=&quot;fr&quot;&gt;&lt;head&gt;&lt;meta charset=&quot;utf-8&quot;&gt;&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width,initial-scale=1&quot;&gt;
 &lt;title&gt;Compteur : la simulation&lt;/title&gt;
@@ -1362,6 +1369,7 @@ void loop() {
   Serial.println(n);
   delay(100);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=6-compteur-3" target="simulateur">▶ Essayer</a><span>Les rebonds sont simulés : chaque appui ne compte qu’une fois.</span></div>
 <p><code>millis()</code> se lit dans une ISR : elle renvoie l’heure d’entrée dans la routine, mais n’avance pas pendant son exécution. Le mot-clé <code>static</code> permet à <code>tDernier</code> de garder sa valeur d’un appel à l’autre sans être une variable globale.</p>
 <div class="box plus"><p class="bt">Solution matérielle</p><p>Un filtre RC (10 kΩ et 100 nF) suivi d’une porte à hystérésis (trigger de Schmitt, 74HC14) donne un front unique et propre : l’ISR reste la plus simple possible.</p></div>
 
@@ -1650,6 +1658,7 @@ void loop() {
   }
   delay(500);
 }</pre>
+<div class="essai web-seul"><a href="Arduino_Livre_Simulateur.html#essai=6-mesures-1" target="simulateur">▶ Essayer</a><span>Réglez la fréquence du générateur : à 20 Hz, on lit 1 200 tours par minute.</span></div>
 <p>Une période de 20 ms, soit 20 000 µs, correspond à 60 000 000 / 20 000 = <b>3 000 tr/min</b>. <code>micros()</code> se lit sans problème au début d’une ISR courte ; elle ne deviendrait fausse que si l’ISR durait plus de 1 à 2 ms. Si l’axe s’arrête, <code>periode</code> garde sa dernière valeur : c’est à <code>loop()</code> de le détecter, par exemple en notant l’instant de la dernière impulsion. Pour des mesures de période plus précises, l’unité Input Capture du Timer1 fait mieux encore (<a href="Arduino_Livre_09_Input_Capture.html">chapitre 9</a>).</p>
 <div class="ex"><p class="et">Exercices</p>
 <details><summary><b>1.</b> Le compte-tours affiche une période de 7 500 µs. Quelle est la vitesse ? Et s’il y a deux aimants sur l’axe ?</summary><p>60 000 000 / 7 500 = 8 000 tr/min avec un aimant. Avec deux aimants, il y a deux impulsions par tour : la vitesse réelle est la moitié, 4 000 tr/min.</p></details>
@@ -1896,6 +1905,12 @@ document.querySelectorAll('.fig button.fs').forEach(function(b){
 });
 mark(0);
 })();
+</script>
+<script>
+addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[target="simulateur"]');if(!a||e.button||e.ctrlKey||e.metaKey||e.shiftKey)return;
+  var w=window.open('','simulateur'),vide;if(!w)return;e.preventDefault();
+  try{vide=w.location.href=='about:blank'}catch(x){vide=false}
+  if(vide||a.hash)w.location.href=a.href;w.focus();});
 </script>
 <script>(function(){var st=document.getElementById('embedded-fonts');if(!st)return;var css=st.textContent;
 function inj(f){try{var d=f.contentDocument;if(!d||!d.head||d.getElementById('embedded-fonts'))return;var s=d.createElement('style');s.id='embedded-fonts';s.textContent=css;d.head.insertBefore(s,d.head.firstChild);}catch(e){}}
