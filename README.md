@@ -19,9 +19,20 @@ Un livre en ligne et gratuit qui part des croquis Arduino pour descendre jusqu�
 9. L’Input Capture
 10. Énergie et watchdog
 
-Annexes : aide-mémoire, brochages, bibliothèques, initialisations, bonnes pratiques en C, lexique, bibliographie.
+Annexes : aide-mémoire, brochages, bibliothèques, initialisations, bonnes pratiques en C, lexique, simulateur, bibliographie.
 
 Figures interactives, exercices corrigés et un QCM par chapitre. Lisible sur ordinateur comme sur téléphone.
+
+## Simulateur
+
+Le livre comprend un simulateur des cartes Uno et Mega 2560, qui fonctionne dans le navigateur, sans installation ni compte :
+
+- les boutons **« ▶ Essayer »** des chapitres ouvrent un programme du livre avec son montage déjà câblé ;
+- le simulateur exécute aussi vos propres croquis : compilez-les dans l’IDE Arduino, exportez le fichier `.hex`, puis ouvrez le dossier du croquis.
+
+👉 **Ouvrir le simulateur : https://sabourinch.github.io/arduino-sous-le-capot/Arduino_Livre_Simulateur.html**
+
+Le mode d’emploi et les limites du simulateur sont décrits dans l’[annexe 7](https://sabourinch.github.io/arduino-sous-le-capot/Arduino_Livre_A7_Simulateur_mode_emploi.html).
 
 ## Auteur
 
