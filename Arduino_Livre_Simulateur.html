@@ -6705,7 +6705,7 @@ function chrono() {
   g.font = '13px Archivo,"Segoe UI",sans-serif'; g.strokeStyle = getComputedStyle($('v0')).borderColor; g.lineWidth = 1; g.beginPath(); for (let i = 1; i < 10; i++) { g.moveTo(W * i / 10, 0); g.lineTo(W * i / 10, 3 * h); } g.stroke();
   S.voies.forEach((n, v) => {
     const i = idx(n), y = v * h, hi = y + Math.min(20, h * .42), lo = y + h - 6, e = developpe(c.traces[i], t0, c.t), Y = x => x === null ? (hi + lo) / 2 : x ? hi : lo; g.strokeStyle = blu; g.lineWidth = 2; g.beginPath(); let dx = -9;
-    for (let q = 0; q < e.length; q++) { const x = X(e[q][0]), z = X(q + 1 < e.length ? e[q + 1][0] : c.t), y1 = Y(e[q][1]); if (!q) g.moveTo(x, y1); else if (x - dx > .6 || q === e.length - 1) { g.lineTo(x, Y(e[q - 1][1])); g.lineTo(x, y1); dx = x; } if (z - x > .6) g.lineTo(z, y1); } g.stroke();
+    for (let q = 0; q < e.length; q++) { const x = X(e[q][0]), z = X(q + 1 < e.length ? e[q + 1][0] : c.t), y1 = Y(e[q][1]); if (!q) g.moveTo(x, y1); else if (x - dx > .6 || z - x > .6 || q === e.length - 1) { g.lineTo(x, Y(e[q - 1][1])); g.lineTo(x, y1); dx = x; } if (z - x > .6) g.lineTo(z, y1); } g.stroke();
     const s = c.sig[i], m = fronts(c.traces[i], t0, c.t), t = m.f ? `${m.f >= 1e4 ? fr(m.f / 1e3, 1) + ' kHz' : fr(m.f, 2) + ' Hz'}, rapport cyclique ${fr(100 * m.d, 1)} %` : s === null ? 'en l’air' : s ? 'HIGH' : 'LOW'; g.fillStyle = ink; g.fillText(`P${K.broches[i]}   ${t}`, 4, y + 14);
   });
   const d = S.fen / 10; g.fillStyle = mut; g.fillText(`1 division = ${d < 1 ? fr(d * 1000) + ' µs' : fr(d, 1) + ' ms'}`, 4, H - 6);
